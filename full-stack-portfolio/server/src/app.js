@@ -67,4 +67,3 @@ import { errorHandler } from "./middlewares/error.middleware.js";
 app.use(errorHandler);
 
 export default app;
-

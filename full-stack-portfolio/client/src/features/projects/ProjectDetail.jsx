@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import usePortfolioStore from "@/store/usePortfolioStore";
 import {
@@ -12,10 +12,10 @@ import {
   ImageSlider,
   SEO,
   Button,
-  Plans,
   NotFound,
 } from "@/components";
 import { cn } from "@/utils/cn";
+import api from "@/api/axios";
 
 const SkeletonLoader = () => {
   return (
@@ -76,9 +76,27 @@ const formatDate = (dateString) => {
 
 const ProjectDetail = () => {
   const { id } = useParams();
-  const { data, rounded, loading } = usePortfolioStore();
+  const { rounded } = usePortfolioStore();
 
-  const project = data?.projects?.find((p) => p._id.toString() === id);
+  const [project, setProject] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchProject = async () => {
+      try {
+        setLoading(true);
+        const projectRes = await api.get(`/projects/${id}`);
+        setProject(projectRes.data.data);
+      } catch (error) {
+        console.error("Failed to fetch project:", error);
+        setProject(null);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchProject();
+  }, [id]);
 
   return (
     <>
@@ -226,15 +244,6 @@ const ProjectDetail = () => {
               </aside>
             </div>
           </section>
-
-          {/* Web Development Plans Section */}
-          {data.services.find((s) => s._id === "web-dev") && (
-            <Plans
-              plans={data.services.find((s) => s._id === "web-dev").plans}
-              title="Web Development Plans"
-              theme="fuchsia"
-            />
-          )}
         </>
       )}
     </>

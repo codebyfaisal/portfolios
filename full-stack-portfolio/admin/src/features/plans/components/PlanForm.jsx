@@ -250,9 +250,8 @@ const PlanForm = ({ isOpen, onClose, planToEdit }) => {
               }
               disabled={!formData.hasDelivery}
               placeholder="e.g. 3"
-              className={`md:col-span-2 ${
-                formData.hasDelivery ? "" : "opacity-50 cursor-not-allowed"
-              }`}
+              className={`md:col-span-2 ${formData.hasDelivery ? "" : "opacity-50 cursor-not-allowed"
+                }`}
             />
             <Select
               label="Unit"
@@ -266,9 +265,8 @@ const PlanForm = ({ isOpen, onClose, planToEdit }) => {
                 { value: "Weeks", label: "Weeks" },
                 { value: "Months", label: "Months" },
               ]}
-              className={`md:col-span-1 ${
-                formData.hasDelivery ? "" : "opacity-25 cursor-not-allowed"
-              }`}
+              className={`md:col-span-1 ${formData.hasDelivery ? "" : "opacity-25 cursor-not-allowed"
+                }`}
             />
           </div>
 
@@ -292,9 +290,8 @@ const PlanForm = ({ isOpen, onClose, planToEdit }) => {
               }
               placeholder="e.g. 3"
               disabled={!formData.hasRevisions}
-              className={`w-full ${
-                formData.hasRevisions ? "" : "opacity-50 cursor-not-allowed"
-              }`}
+              className={`w-full ${formData.hasRevisions ? "" : "opacity-50 cursor-not-allowed"
+                }`}
             />
           </div>
 
@@ -315,9 +312,8 @@ const PlanForm = ({ isOpen, onClose, planToEdit }) => {
               onChange={(e) => setAddOnsInput(e.target.value)}
               placeholder="Add-on 1, Add-on 2"
               rows={2}
-              className={`w-full ${
-                formData.hasAddOns ? "" : "opacity-30 cursor-not-allowed"
-              }`}
+              className={`w-full ${formData.hasAddOns ? "" : "opacity-30 cursor-not-allowed"
+                }`}
               disabled={!formData.hasAddOns}
             />
           </div>
@@ -353,18 +349,18 @@ const PlanForm = ({ isOpen, onClose, planToEdit }) => {
             <Button
               loading={isSubmitting}
               icon={<FaSave size={12} />}
-              className={`bg-primary hover:bg-primary/90 text-primary-foreground px-6 py-2 rounded-lg font-medium transition-colors w-auto ${
-                !isModalDirty && !isSubmitting
-                  ? "opacity-50 cursor-not-allowed"
-                  : ""
-              }`}
+              className={`bg-primary hover:bg-primary/90 text-primary-foreground px-6 py-2 rounded-lg font-medium transition-colors w-auto ${!isModalDirty && !isSubmitting
+                ? "opacity-50 cursor-not-allowed"
+                : ""
+                }`}
               label={
                 isSubmitting
                   ? "Saving..."
                   : planToEdit
-                  ? "Update Plan"
-                  : "Create Plan"
+                    ? "Update Plan"
+                    : "Create Plan"
               }
+              onClick={handleSubmit}
             />
           </div>
         </form>
